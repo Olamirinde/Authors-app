@@ -38,6 +38,6 @@ class AuthorController extends Controller
         $author = AuthorModel::findOrFail($id);
         $author->delete();
 
-        return response()->json(null, 200);
+        return response()->json(["message" => "Deleted successfully"], 200);
     }
 }
