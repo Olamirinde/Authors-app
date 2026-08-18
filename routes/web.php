@@ -21,9 +21,15 @@ $router->get('authors', 'AuthorController@showAllAuthors');
 
 $router->get('authors/{id}', 'AuthorController@showOneAuthor');
 
-$router->post('authors', 'AuthorController@create');
+$router->post('authors', [
+    'middleware' => 'logger',
+    'uses' => 'AuthorController@create'
+]);
 
-$router->put('authors/{id}', 'AuthorController@update');
+$router->put('authors/{id}', [
+    'middleware' => 'logger',
+    'uses' => 'AuthorController@update'
+]);
 
 $router->delete('authors/{id}', 'AuthorController@delete');
 
